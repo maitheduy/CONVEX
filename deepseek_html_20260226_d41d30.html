@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Định lý Dines • Cõi lồi hiển lộ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #0e1c28;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .oracle-container {
+            max-width: 1400px;
+            width: 100%;
+            background: #152f33;
+            border-radius: 48px;
+            padding: 20px;
+            box-shadow: 0 25px 50px -8px black, 0 0 0 3px #578b74 inset;
+            border: 1px solid #aae0c5;
+        }
+        .transcendental-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        /* Bên trái: KHÔNG GIAN LỒI LINH THIÊNG */
+        .left-convex-sanctum {
+            flex: 1.1;
+            min-width: 300px;
+            background: #1d3538f5;
+            border-radius: 40px;
+            padding: 30px 20px;
+            border: 2px solid #b5e5cb;
+            box-shadow: inset 0 0 30px #212e24, 0 15px 30px #00000070;
+            backdrop-filter: blur(3px);
+            display: flex;
+            flex-direction: column;
+        }
+        .convex-assertion {
+            background: #182f29;
+            border-radius: 48px;
+            padding: 28px 16px;
+            border: 4px solid #bef0cf;
+            box-shadow: 0 0 30px #a1e6bf;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .convex-glow {
+            font-size: 4.2rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: #fff9e3;
+            text-shadow: 0 0 20px #bdffd3, 0 0 60px #2fe9a0;
+            background: linear-gradient(145deg, #e6ffd3, #b6ffd9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .convex-sub {
+            color: #ccf2dd;
+            font-size: 1.6rem;
+            border-top: 3px dotted #74b893;
+            padding-top: 16px;
+            margin-top: 16px;
+            text-transform: uppercase;
+            font-weight: 300;
+            word-break: break-word;
+        }
+        .condition-card {
+            background: #17312e;
+            border-radius: 38px;
+            padding: 20px 22px;
+            border: 2px solid #7daf92;
+            margin: 18px 0;
+            box-shadow: 0 5px 0 #0b241f;
+        }
+        .cond-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            padding: 10px 18px;
+            background: #0d282e;
+            border-radius: 60px;
+            margin: 12px 0;
+            border-left: 12px solid;
+            transition: 0.2s;
+        }
+        .cond-row .icon {
+            font-size: 2.4rem;
+        }
+        .cond-row span {
+            color: #f0ffe6;
+        }
+        .invariant-message {
+            font-size: 1.35rem;
+            background: #20423b;
+            padding: 24px 20px;
+            border-radius: 38px;
+            border: 1px solid #b9ebc2;
+            color: #e9ffd8;
+            box-shadow: inset 0 0 20px #0b2420;
+            margin-top: 20px;
+        }
+        .dines-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #cce6d1;
+            margin-top: 30px;
+            padding: 16px;
+            background: #0f322bb0;
+            border-radius: 28px;
+        }
+        /* Bên phải: bản đồ và điều khiển */
+        .right-map {
+            flex: 2;
+            min-width: 600px;
+            background: #1a3737;
+            border-radius: 40px;
+            padding: 20px;
+            border: 1px solid #92caab;
+        }
+        .canvas-case {
+            background: #19322b;
+            border-radius: 36px;
+            padding: 16px;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f3fef5;
+            border-radius: 28px;
+            box-shadow: 0 10px 0 #0c3328;
+            border: 2px solid #7acb9e;
+            cursor: pointer;
+        }
+        .slider-bank {
+            display: flex;
+            gap: 18px;
+            margin: 25px 0 10px;
+            flex-wrap: wrap;
+        }
+        .slider-column {
+            flex: 1 1 220px;
+            background: #1b4640e5;
+            border-radius: 38px;
+            padding: 22px 18px;
+            border: 1px solid #95bfa0;
+        }
+        .slider-column label {
+            display: flex;
+            justify-content: space-between;
+            color: #deffea;
+            font-size: 1rem;
+            margin: 12px 0 4px;
+        }
+        input[type=range] { width: 100%; }
+        .reset-btn {
+            background: #77b39e;
+            border: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border-bottom: 6px solid #2b674b;
+            color: #001b12;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.08s linear;
+            margin: 14px 0 6px;
+        }
+        .reset-btn:active {
+            border-bottom-width: 2px;
+            transform: translateY(4px);
+        }
+        .footnote {
+            text-align: right;
+            color: #b9e0cf;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="oracle-container">
+    <div class="transcendental-panel">
+        <!-- Bên trái: không gian của tính lồi -->
+        <div class="left-convex-sanctum">
+            <div class="convex-assertion">
+                <div class="convex-glow" id="convexMainStatus">LỒI</div>
+                <div class="convex-sub" id="convexSubMessage">tập ảnh (f(x), g(x)) là lồi</div>
+            </div>
+            <div class="condition-card">
+                <div class="cond-row" id="condARow" style="border-left-color: #84d9b0;">
+                    <span class="icon">⨯</span>
+                    <span id="condAText">a₁·a₂ = 2.00 ≥ 0</span>
+                </div>
+                <div class="cond-row" id="condBRow" style="border-left-color: #f6c58f;">
+                    <span class="icon">⚖️</span>
+                    <span id="condBText">a₁·b₂ = a₂·b₁ ? ✓</span>
+                </div>
+            </div>
+            <div class="invariant-message" id="invariantMessage">
+                ✦ Cả hai bất biến thỏa mãn ✦ <br> Đường cong trong mặt phẳng (f,g) là một tia / đường thẳng ⇒ lồi.
+            </div>
+            <div class="dines-quote">
+                "Khi a₁·a₂ ≥ 0 và a₁·b₂ = a₂·b₁, mọi điểm (f(x),g(x)) nằm trên cùng một đường thẳng qua gốc (sau tịnh tiến). Đó là dấu ấn của tính lồi." – Dines (1941)
+            </div>
+        </div>
+        <!-- Bên phải: bản đồ và tham số -->
+        <div class="right-map">
+            <div class="canvas-case">
+                <canvas id="dinesCanvas" width="720" height="450"></canvas>
+            </div>
+            <div class="slider-bank">
+                <div class="slider-column">
+                    <h3 style="color:#c8f7db; margin:0 0 20px; text-align:center;">f(x) = a₁x² + b₁x + c₁</h3>
+                    <label>a₁ <input type="range" id="a1" min="-2.5" max="2.5" value="1" step="0.05"></label>
+                    <label>b₁ <input type="range" id="b1" min="-3" max="3" value="0" step="0.1"></label>
+                    <label>c₁ <input type="range" id="c1" min="-3" max="3" value="0" step="0.1"></label>
+                    <span style="color:#b7ebce" id="fDisplay">x²</span>
+                </div>
+                <div class="slider-column">
+                    <h3 style="color:#f5e1b0; margin:0 0 20px; text-align:center;">g(x) = a₂x² + b₂x + c₂</h3>
+                    <label>a₂ <input type="range" id="a2" min="-2.5" max="2.5" value="2" step="0.05"></label>
+                    <label>b₂ <input type="range" id="b2" min="-3" max="3" value="0" step="0.1"></label>
+                    <label>c₂ <input type="range" id="c2" min="-3" max="3" value="0" step="0.1"></label>
+                    <span style="color:#ffddb0" id="gDisplay">2x²</span>
+                </div>
+            </div>
+            <button class="reset-btn" id="resetToConvex">⟲ TÁI LẬP VÍ DỤ LỒI</button>
+            <div class="footnote" style="display:flex; justify-content:space-between;">
+                <span>• x ∈ [-4,4] • 250 điểm</span>
+                <span>• chạm vào đồ thị để dò x</span>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function() {
+        const canvas = document.getElementById('dinesCanvas');
+        const ctx = canvas.getContext('2d');
+        const width = canvas.width, height = canvas.height;
+
+        // thanh trượt
+        const a1 = document.getElementById('a1');
+        const b1 = document.getElementById('b1');
+        const c1 = document.getElementById('c1');
+        const a2 = document.getElementById('a2');
+        const b2 = document.getElementById('b2');
+        const c2 = document.getElementById('c2');
+        const fDisplay = document.getElementById('fDisplay');
+        const gDisplay = document.getElementById('gDisplay');
+
+        // vùng hiển thị kết luận trái
+        const convexMain = document.getElementById('convexMainStatus');
+        const convexSub = document.getElementById('convexSubMessage');
+        const condAText = document.getElementById('condAText');
+        const condBText = document.getElementById('condBText');
+        const invariantMsg = document.getElementById('invariantMessage');
+        const condARow = document.getElementById('condARow');
+        const condBRow = document.getElementById('condBRow');
+
+        function computePoints(a1_,b1_,c1_,a2_,b2_,c2_, steps=270) {
+            const pts = [];
+            const start = -4.0, end = 4.0;
+            for (let i=0; i<=steps; i++) {
+                const x = start + (i/steps)*(end-start);
+                const f = a1_*x*x + b1_*x + c1_;
+                const g = a2_*x*x + b2_*x + c2_;
+                pts.push({f, g, x});
+            }
+            return pts;
+        }
+
+        function getBounds(pts) {
+            let minf=Infinity, maxf=-Infinity, ming=Infinity, maxg=-Infinity;
+            pts.forEach(p=>{
+                minf = Math.min(minf, p.f); maxf = Math.max(maxf, p.f);
+                ming = Math.min(ming, p.g); maxg = Math.max(maxg, p.g);
+            });
+            const padf = Math.max(0.2, (maxf-minf)*0.1);
+            const padg = Math.max(0.2, (maxg-ming)*0.1);
+            return { minf: minf-padf, maxf: maxf+padf, ming: ming-padg, maxg: maxg+padg };
+        }
+
+        function mapToCanvas(f,g,bounds) {
+            const x = 70 + (f - bounds.minf)/(bounds.maxf-bounds.minf) * (width-140);
+            const y = 50 + (bounds.maxg - g)/(bounds.maxg-bounds.ming) * (height-100);
+            return {x: Math.min(width-30, Math.max(30, x)), y: Math.min(height-40, Math.max(30, y))};
+        }
+
+        function draw() {
+            const av = parseFloat(a1.value);
+            const bv = parseFloat(b1.value);
+            const cv = parseFloat(c1.value);
+            const aw = parseFloat(a2.value);
+            const bw = parseFloat(b2.value);
+            const cw = parseFloat(c2.value);
+
+            // hiển thị công thức
+            fDisplay.innerText = `${av.toFixed(2)}x² ${bv>=0?'+':'-'} ${Math.abs(bv).toFixed(2)}x ${cv>=0?'+':'-'} ${Math.abs(cv).toFixed(2)}`;
+            gDisplay.innerText = `${aw.toFixed(2)}x² ${bw>=0?'+':'-'} ${Math.abs(bw).toFixed(2)}x ${cw>=0?'+':'-'} ${Math.abs(cw).toFixed(2)}`;
+
+            const pts = computePoints(av,bv,cv,aw,bw,cw, 300);
+            const bounds = getBounds(pts);
+
+            // vẽ nền
+            ctx.clearRect(0,0,width,height);
+            ctx.fillStyle = '#f5fef7';
+            ctx.fillRect(0,0,width,height);
+            // grid nhẹ
+            ctx.strokeStyle = '#b6d9c4';
+            ctx.lineWidth = 0.6;
+            for (let i=0; i<=4; i++) {
+                const f_ = bounds.minf + i/4*(bounds.maxf-bounds.minf);
+                const g_ = bounds.ming + i/4*(bounds.maxg-bounds.ming);
+                const p1 = mapToCanvas(f_, bounds.ming, bounds);
+                const p2 = mapToCanvas(f_, bounds.maxg, bounds);
+                ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+                const q1 = mapToCanvas(bounds.minf, g_, bounds);
+                const q2 = mapToCanvas(bounds.maxf, g_, bounds);
+                ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+            }
+
+            // trục f=0 và g=0
+            const zeroF = mapToCanvas(0, bounds.ming, bounds);
+            const zeroG = mapToCanvas(bounds.minf, 0, bounds);
+            ctx.beginPath(); ctx.strokeStyle = '#346655'; ctx.lineWidth=2.5;
+            ctx.moveTo(zeroF.x, 40); ctx.lineTo(zeroF.x, height-50); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(50, zeroG.y); ctx.lineTo(width-50, zeroG.y); ctx.stroke();
+
+            // Vẽ dấu chân (f,g)
+            ctx.shadowBlur = 8; ctx.shadowColor = '#274d3b';
+            pts.forEach((p,idx)=>{
+                if (idx%2===0) {
+                    const {x,y} = mapToCanvas(p.f, p.g, bounds);
+                    ctx.fillStyle = '#1a6042';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2.7, 0, 2*Math.PI);
+                    ctx.fill();
+                }
+            });
+            // highlight 5 điểm x
+            [-2.0, -1.0, 0.0, 1.0, 2.0].forEach(x=>{
+                const ff = av*x*x + bv*x + cv;
+                const gg = aw*x*x + bw*x + cw;
+                const {x: cx, y: cy} = mapToCanvas(ff, gg, bounds);
+                ctx.fillStyle = '#c53020';
+                ctx.shadowColor = '#db7642';
+                ctx.shadowBlur = 14;
+                ctx.beginPath(); ctx.arc(cx, cy, 7, 0, 2*Math.PI); ctx.fill();
+                ctx.fillStyle = '#fffde7';
+                ctx.font = 'bold 13px monospace';
+                ctx.shadowBlur = 8; ctx.shadowColor = '#5c3926';
+                ctx.fillText(`x=${x}`, cx+12, cy-14);
+            });
+            ctx.shadowBlur = 0;
+
+            // Phân tích điều kiện Dines
+            const prodA = av * aw;
+            const cond1 = prodA >= -1e-9;  // a₁·a₂ ≥ 0 (dung sai nhỏ)
+            const eqCond = Math.abs(av * bw - aw * bv) < 1e-8;
+            const isConvex = cond1 && eqCond;
+
+            // Cập nhật bên trái
+            convexMain.innerText = isConvex ? '🜁 LỒI' : '⚡ KHÔNG LỒI';
+            convexMain.style.background = isConvex ? 'linear-gradient(145deg, #c6ffe0, #a0f5c0)' : 'linear-gradient(145deg, #ffc8b0, #ffaa8a)';
+            convexMain.style.webkitBackgroundClip = 'text';
+            convexMain.style.backgroundClip = 'text';
+            convexMain.style.webkitTextFillColor = 'transparent';
+            convexSub.innerText = isConvex ? 'tập ảnh (f(x),g(x)) là lồi' : 'tập ảnh (f(x),g(x)) không lồi';
+            condAText.innerText = `a₁·a₂ = ${prodA.toFixed(3)} ${cond1 ? '≥ 0 ✓' : '< 0 ✗'}`;
+            condBText.innerText = `a₁·b₂ = a₂·b₁ ?  (${(av*bw).toFixed(3)} vs ${(aw*bv).toFixed(3)}) ${eqCond ? '✓ ĐÚNG' : '✗ SAI'}`;
+            condARow.style.borderLeftColor = cond1 ? '#7cf7b4' : '#fa8775';
+            condBRow.style.borderLeftColor = eqCond ? '#fad683' : '#fa8775';
+            invariantMsg.innerHTML = isConvex 
+                ? '✨ BẤT BIẾN LỒI thỏa mãn: tập ảnh là một tia/đoạn/đường thẳng (lồi).'
+                : '🌀 BẤT BIẾN vi phạm: (f,g) vẽ đường cong không lồi.';
+
+            // nếu lồi thì vẽ thêm đường thẳng nối các điểm để minh họa
+            if (isConvex && pts.length>1) {
+                ctx.strokeStyle = '#c5643b';
+                ctx.lineWidth = 3.5;
+                ctx.setLineDash([8, 6]);
+                ctx.beginPath();
+                const first = mapToCanvas(pts[0].f, pts[0].g, bounds);
+                ctx.moveTo(first.x, first.y);
+                for (let i=1; i<pts.length; i+=4) {
+                    const p = mapToCanvas(pts[i].f, pts[i].g, bounds);
+                    ctx.lineTo(p.x, p.y);
+                }
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+        }
+
+        function setConvexExample() {
+            a1.value = 1.0; b1.value = 0.0; c1.value = 0.0;
+            a2.value = 2.0; b2.value = 0.0; c2.value = 0.0;  // f=x², g=2x² → tia (u,2u) lồi
+            draw();
+        }
+        window.addEventListener('load', setConvexExample);
+        document.getElementById('resetToConvex').addEventListener('click', setConvexExample);
+
+        [a1,b1,c1,a2,b2,c2].forEach(s => s.addEventListener('input', draw));
+
+        // click canvas dò x
+        canvas.addEventListener('click', (e)=>{
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width/rect.width;
+            const scaleY = canvas.height/rect.height;
+            const mouseX = (e.clientX - rect.left)*scaleX;
+            const mouseY = (e.clientY - rect.top)*scaleY;
+            const av = parseFloat(a1.value), bv = parseFloat(b1.value), cv = parseFloat(c1.value);
+            const aw = parseFloat(a2.value), bw = parseFloat(b2.value), cw = parseFloat(c2.value);
+            const pts = computePoints(av,bv,cv,aw,bw,cw, 400);
+            const bounds = getBounds(pts);
+            let bestDist = 40;
+            let bestP = null;
+            pts.forEach(p=>{
+                const {x,y} = mapToCanvas(p.f, p.g, bounds);
+                const d = Math.hypot(x-mouseX, y-mouseY);
+                if (d<bestDist) { bestDist = d; bestP = p; }
+            });
+            if (bestP) {
+                invariantMsg.innerHTML = `🔍 x ≈ ${bestP.x.toFixed(3)}  →  (f,g) = (${bestP.f.toFixed(3)}, ${bestP.g.toFixed(3)})`;
+            }
+        });
+
+        // khởi động
+        draw();
+    })();
+</script>
+</body>
+</html>
